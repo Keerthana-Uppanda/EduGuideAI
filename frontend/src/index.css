@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens ─────────────────────────────────────────────────────────
+   Colours: navy/indigo = primary-*, teal = accent-*, warm neutrals = warm-*
+   Radius: lg (controls) / xl (cards) / 2xl (hero panels)
+   Spacing: Tailwind's 4px scale; page gutters px-4 sm:px-6 lg:px-8             */
+
+@layer base {
+  html { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; scroll-behavior: smooth; }
+  body { @apply bg-warm-50 text-primary-950 antialiased; }
+  h1, h2, h3 { @apply tracking-tight; }
+  :focus-visible { @apply outline-none ring-2 ring-accent-500 ring-offset-2 ring-offset-warm-50; }
+  ::selection { @apply bg-accent-200; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold min-h-[44px]
+         transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-primary-800 text-white hover:bg-primary-900 active:bg-primary-950; }
+  .btn-accent { @apply btn bg-accent-600 text-white hover:bg-accent-700; }
+  .btn-secondary { @apply btn bg-white text-primary-900 border border-primary-200 hover:bg-primary-50; }
+  .btn-ghost { @apply btn text-primary-700 hover:bg-primary-50; }
+  .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+  .btn-sm { @apply px-3 py-1.5 text-xs min-h-[36px]; }
+
+  .card { @apply bg-white rounded-xl border border-warm-200 shadow-card p-5 sm:p-6; }
+  .card-hover { @apply transition-shadow duration-200 hover:shadow-pop; }
+  .input { @apply block w-full rounded-lg border border-primary-200 bg-white px-3 py-2.5 text-sm min-h-[44px]
+           placeholder:text-primary-300 focus:border-accent-500 disabled:bg-warm-100; }
+  .label { @apply block text-sm font-medium text-primary-900 mb-1.5; }
+  .help { @apply text-xs text-primary-500 mt-1; }
+  .badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium; }
+  .status-badge { @apply badge; }
+  .link { @apply text-primary-700 underline underline-offset-2 hover:text-accent-700; }
+  .skeleton { @apply animate-pulse rounded-lg bg-primary-100/70; }
+}
